@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Pixel Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Inter:wght@300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="data.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="logo.png" alt="Pixel Tech" style="height: 65px;">
+      </a>
+      <ul class="navbar-links">
+        <li class="nav-categories-wrapper">
+          <button class="categories-btn" id="categoriesBtn">
+            <i class="fas fa-th"></i> Catégories <i class="fas fa-caret-down cat-arrow"></i>
+          </button>
+          <div class="categories-dropdown" id="categoriesDropdown">
+            <ul class="categories-main-list">
+              <li data-submenu="ordinateurs">
+                <a href="categorie.html?cat=Gaming+PCs">ORDINATEURS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Gaming+PCs">GAMING PCS</a>
+                  <a href="categorie.html?cat=Gaming+PCs">PC BUREAU</a>
+                  <a href="categorie.html?cat=Gaming+PCs">MINI PC</a>
+                </div>
+              </li>
+              <li data-submenu="laptops">
+                <a href="categorie.html?cat=Laptops">LAPTOPS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Laptops">GAMING LAPTOPS</a>
+                  <a href="categorie.html?cat=Laptops">LAPTOPS BUREAU</a>
+                </div>
+              </li>
+              <li data-submenu="composants">
+                <a href="categorie.html?cat=PC+Components">COMPOSANTS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Processors">PROCESSEURS</a>
+                  <a href="categorie.html?cat=Graphics+Cards">CARTES GRAPHIQUES</a>
+                  <a href="categorie.html?cat=PC+Components">CARTES MÈRES</a>
+                  <a href="categorie.html?cat=PC+Components">RAM</a>
+                  <a href="categorie.html?cat=PC+Components">SSD / HDD</a>
+                  <a href="categorie.html?cat=PC+Components">BOÎTIERS</a>
+                  <a href="categorie.html?cat=PC+Components">ALIMENTATIONS</a>
+                  <a href="categorie.html?cat=PC+Components">REFROIDISSEMENT</a>
+                </div>
+              </li>
+              <li data-submenu="accessoires">
+                <a href="categorie.html?cat=Accessories">ACCESSOIRES <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Keyboards">CLAVIERS</a>
+                  <a href="categorie.html?cat=Mice">SOURIS</a>
+                  <a href="categorie.html?cat=Accessories">TAPIS SOURIS</a>
+                  <a href="categorie.html?cat=Headsets">CASQUES</a>
+                  <a href="categorie.html?cat=Controllers">MANETTES</a>
+                  <a href="categorie.html?cat=Accessories">HAUT-PARLEURS</a>
+                  <a href="categorie.html?cat=Accessories">RACKS HDD/SSD</a>
+                  <a href="categorie.html?cat=Consoles">CONSOLE</a>
+                  <a href="categorie.html?cat=Accessories">STOCKAGE EXTERNE</a>
+                </div>
+              </li>
+              <li data-submenu="ecrans">
+                <a href="categorie.html?cat=Monitors">ÉCRANS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Monitors">MONITEURS GAMING</a>
+                  <a href="categorie.html?cat=Monitors">MONITEURS BUREAU</a>
+                  <a href="categorie.html?cat=Monitors">ULTRAWIDE</a>
+                </div>
+              </li>
+              <li data-submenu="streaming">
+                <a href="categorie.html?cat=Microphones">STREAMING <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Microphones">MICROPHONES</a>
+                  <a href="categorie.html?cat=PC+Components">WEBCAMS</a>
+                  <a href="categorie.html?cat=Accessories">ÉCLAIRAGE</a>
+                </div>
+              </li>
+              <li data-submenu="reseaux">
+                <a href="categorie.html?cat=Accessories">RÉSEAUX <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Accessories">ROUTEURS</a>
+                  <a href="categorie.html?cat=Accessories">SWITCHES</a>
+                  <a href="categorie.html?cat=Accessories">CARTES WIFI</a>
+                </div>
+              </li>
+              <li>
+                <a href="categorie.html?cat=Smartphones">SMARTPHONES</a>
+              </li>
+              <li>
+                <a href="categorie.html?cat=Consoles">CONSOLES</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="pcbuilder.html"><i class="fas fa-wrench"></i> PC Builder</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search products..." id="searchInput">
+        </div>
+        <button class="cart-btn" id="cartBtn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="categorie.html?cat=Gaming+PCs">Gaming PCs</a>
+    <a href="categorie.html?cat=Laptops">Laptops</a>
+    <a href="categorie.html?cat=Graphics+Cards">Graphics Cards</a>
+    <a href="categorie.html?cat=Processors">Processors</a>
+    <a href="categorie.html?cat=Monitors">Monitors</a>
+    <a href="categorie.html?cat=Accessories">Accessories</a>
+    <a href="categorie.html?cat=Smartphones">Smartphones</a>
+    <a href="categorie.html?cat=Consoles">Consoles</a>
+    <a href="adminlogin.html">Admin Login</a>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="cat-breadcrumbs" style="margin-top: 80px;">
+    <div class="container">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="categorie.html">Shop</a>
+      <i class="fas fa-chevron-right"></i>
+      <span style="color: var(--primary);">Checkout</span>
+    </div>
+  </div>
+
+  <!-- Main Checkout Layout -->
+  <main class="checkout-page" style="padding-top: 30px;">
+    <div class="checkout-layout" id="checkoutLayout">
+
+      <!-- Empty Cart State -->
+      <div class="checkout-empty" id="emptyCartState" style="display: none;">
+        <i class="fas fa-shopping-cart"></i>
+        <h2>Your cart is empty</h2>
+        <p>Add some products before checking out.</p>
+        <a href="categorie.html" class="btn btn-primary">
+          <i class="fas fa-arrow-right"></i> Shop Now
+        </a>
+      </div>
+
+      <!-- ======================== LEFT COL: FORM ======================== -->
+      <div class="checkout-form-col" id="checkoutFormCol">
+        <div class="checkout-card">
+          <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 24px; color: var(--text); font-family: var(--font-display);">Checkout</h1>
+
+          <!-- Red Notification Bar (reward points) -->
+          <div class="order-id-badge" style="display: block; width: 100%; text-align: left; padding: 14px 20px; background: rgba(235, 77, 75, 0.12); border: 1px solid rgba(235, 77, 75, 0.25); color: #ff5252; border-radius: var(--radius); font-size: 0.9rem; margin-bottom: 28px; line-height: 1.5; font-family: var(--font-body);">
+            With this order, you earn <strong style="color: #ff7675;">10 reward points</strong>. Receive points on WhatsApp confirmation!
+          </div>
+
+          <!-- Billing Details -->
+          <h2 class="checkout-card-title">Billing details</h2>
+
+          <div class="form-grid-2">
+            <div class="checkout-field">
+              <label for="firstNameField">First name *</label>
+              <input type="text" id="firstNameField" placeholder="e.g. Ahmed">
+            </div>
+            <div class="checkout-field">
+              <label for="lastNameField">Last name *</label>
+              <input type="text" id="lastNameField" placeholder="e.g. Benali">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="checkout-field">
+              <label for="emailField">Email *</label>
+              <input type="email" id="emailField" placeholder="e.g. ahmed@gmail.com">
+            </div>
+            <div class="checkout-field">
+              <label for="phoneField">Phone *</label>
+              <input type="tel" id="phoneField" placeholder="e.g. 0550 123 456">
+            </div>
+          </div>
+
+          <!-- Delivery Method -->
+          <h2 class="checkout-card-subtitle">Delivery method</h2>
+
+          <div class="delivery-selectors">
+            <div class="delivery-selector-card active" id="deliveryStopdeskCard">
+              <input type="radio" name="deliveryMethodRadio" id="radioStopdesk" value="stopdesk" checked>
+              <span>Stopdesk (Pickup point)</span>
+            </div>
+            <div class="delivery-selector-card" id="deliveryHomeCard">
+              <input type="radio" name="deliveryMethodRadio" id="radioHome" value="home">
+              <span>At home</span>
+            </div>
+          </div>
+
+          <div class="delivery-inputs-row">
+            <div class="checkout-field">
+              <label for="wilayaSelect">Wilaya *</label>
+              <select id="wilayaSelect">
+                <option value="" selected disabled>Select Wilaya</option>
+                <option value="01">01 - Adrar</option>
+                <option value="02">02 - Chlef</option>
+                <option value="03">03 - Laghouat</option>
+                <option value="04">04 - Oum El Bouaghi</option>
+                <option value="05">05 - Batna</option>
+                <option value="06">06 - Béjaïa</option>
+                <option value="07">07 - Biskra</option>
+                <option value="08">08 - Béchar</option>
+                <option value="09">09 - Blida</option>
+                <option value="10">10 - Bouira</option>
+                <option value="11">11 - Tamanrasset</option>
+                <option value="12">12 - Tébessa</option>
+                <option value="13">13 - Tlemcen</option>
+                <option value="14">14 - Tiaret</option>
+                <option value="15">15 - Tizi Ouzou</option>
+                <option value="16">16 - Alger (Algiers)</option>
+                <option value="17">17 - Djelfa</option>
+                <option value="18">18 - Jijel</option>
+                <option value="19">19 - Sétif</option>
+                <option value="20">20 - Saïda</option>
+                <option value="21">21 - Skikda</option>
+                <option value="22">22 - Sidi Bel Abbès</option>
+                <option value="23">23 - Annaba</option>
+                <option value="24">24 - Guelma</option>
+                <option value="25">25 - Constantine</option>
+                <option value="26">26 - Médéa</option>
+                <option value="27">27 - Mostaganem</option>
+                <option value="28">28 - M'Sila</option>
+                <option value="29">29 - Mascara</option>
+                <option value="30">30 - Ouargla</option>
+                <option value="31">31 - Oran</option>
+                <option value="32">32 - El Bayadh</option>
+                <option value="33">33 - Illizi</option>
+                <option value="34">34 - Bordj Bou Arreridj</option>
+                <option value="35">35 - Boumerdès</option>
+                <option value="36">36 - El Tarf</option>
+                <option value="37">37 - Tindouf</option>
+                <option value="38">38 - Tissemsilt</option>
+                <option value="39">39 - El Oued</option>
+                <option value="40">40 - Khenchela</option>
+                <option value="41">41 - Souk Ahras</option>
+                <option value="42">42 - Tipaza</option>
+                <option value="43">43 - Mila</option>
+                <option value="44">44 - Aïn Defla</option>
+                <option value="45">45 - Naâma</option>
+                <option value="46">46 - Aïn Témouchent</option>
+                <option value="47">47 - Ghardaïa</option>
+                <option value="48">48 - Relizane</option>
+                <option value="49">49 - Timimoun</option>
+                <option value="50">50 - Bordj Badji Mokhtar</option>
+                <option value="51">51 - Ouled Djellal</option>
+                <option value="52">52 - Béni Abbès</option>
+                <option value="53">53 - In Salah</option>
+                <option value="54">54 - In Guezzam</option>
+                <option value="55">55 - Touggourt</option>
+                <option value="56">56 - Djanet</option>
+                <option value="57">57 - El M'Ghair</option>
+                <option value="58">58 - El Meniaa</option>
+              </select>
+            </div>
+            <div class="checkout-field">
+              <label for="subdeliverySelect" id="subdeliveryLabel">Select Stopdesk *</label>
+              <select id="subdeliverySelect" disabled>
+                <option value="" selected disabled>Select Wilaya first</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Address field (only shown for At Home Delivery, populated dynamically or as normal field) -->
+          <div class="checkout-field" id="addressFieldContainer" style="display: none; margin-bottom: 20px;">
+            <label for="addressField">Full Delivery Address *</label>
+            <input type="text" id="addressField" placeholder="e.g. Cite 500 logts, Batiment B, N° 12">
+          </div>
+
+          <div class="checkout-field">
+            <label for="noteField">Add a note</label>
+            <textarea class="checkout-textarea" id="noteField" placeholder="Add custom notes, delivery time wishes or directions..."></textarea>
+          </div>
+
+        </div>
+      </div>
+      <!-- END LEFT COL -->
+
+      <!-- ======================== RIGHT COL: SUMMARY ======================== -->
+      <div class="checkout-summary-col" id="checkoutSummaryCol">
+        <div class="order-details-card">
+          <h2 class="order-details-title">Order details</h2>
+
+          <!-- Dynamic Products List -->
+          <div class="order-items-wrapper">
+            <div id="orderItemsList">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <!-- Total break down -->
+          <div class="checkout-summary-rows">
+            <div class="checkout-summary-row">
+              <span>Sub Total :</span>
+              <span class="amount" id="summarySubtotal">0 DA</span>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Delivery Cost :</span>
+              <span class="amount" id="summaryShipping">
+                <span class="delivery-cost-badge">ZR EXPRESS Delivery</span>
+              </span>
+            </div>
+            <div class="checkout-summary-row total-row">
+              <span>Total :</span>
+              <span class="amount" id="summaryTotal">0 DA</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="checkout-action-buttons">
+            <button class="btn-coupon" id="applyCouponBtn" onclick="showToast('Coupon code applied successfully!', 'info')">
+              <i class="fas fa-ticket-alt"></i> Apply Coupon
+            </button>
+            <button class="btn-confirm" id="completeOrderBtn" onclick="completeOrder()">
+              Confirm Order <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="secure-note">
+            <i class="fas fa-lock" style="color: var(--primary);"></i>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">Secure Checkout · Cash on Delivery</span>
+          </div>
+
+        </div>
+      </div>
+      <!-- END RIGHT COL -->
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="logo.png" alt="Pixel Tech">
+            <span>PIXEL TECH</span>
+          </div>
+          <p>Premium tech ecommerce store offering cutting-edge gaming hardware, components, and electronics. Built for creators, gamers, and tech enthusiasts.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="categorie.html?cat=Gaming+PCs">Gaming PCs</a></li>
+            <li><a href="categorie.html?cat=Laptops">Laptops</a></li>
+            <li><a href="categorie.html?cat=Graphics+Cards">Graphics Cards</a></li>
+            <li><a href="categorie.html?cat=Processors">Processors</a></li>
+            <li><a href="categorie.html?cat=Monitors">Monitors</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns Policy</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="adminlogin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pixel Tech. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cartTotal">0 DA</span>
+      </div>
+      <div class="cart-actions">
+        <a href="checkout.html" class="btn btn-primary btn-block">
+          <i class="fas fa-credit-card"></i> Checkout
+        </a>
+        <button class="btn btn-outline btn-block" id="clearCartBtn">
+          <i class="fas fa-trash"></i> Clear Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="order-success-overlay" id="successOverlay">
+    <div class="order-success-card">
+      <div class="success-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for your order. We'll contact you on WhatsApp to confirm delivery details.</p>
+      <div class="order-id-badge" id="successOrderId">#PT-000000</div>
+      <div class="whatsapp-redirect-note">
+        <i class="fab fa-whatsapp"></i>
+        <span>Redirecting to WhatsApp to confirm your order details...</span>
+      </div>
+      <a href="index.html" class="btn btn-outline btn-block">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/213556882629?text=Hello%20Pixel%20Tech!" class="whatsapp-float" target="_blank"
+    aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+
+</html>

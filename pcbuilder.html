@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Builder - Pixel Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="data.js" defer></script>
+  <script src="pcbuilder.js" defer></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="logo.png" alt="Pixel Tech" style="height: 65px;">
+      </a>
+      <ul class="navbar-links">
+        <li class="nav-categories-wrapper">
+          <button class="categories-btn" id="categoriesBtn">
+            <i class="fas fa-th"></i> Catégories <i class="fas fa-caret-down cat-arrow"></i>
+          </button>
+          <div class="categories-dropdown" id="categoriesDropdown">
+            <ul class="categories-main-list">
+              <li data-submenu="ordinateurs">
+                <a href="categorie.html?cat=Gaming+PCs">ORDINATEURS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Gaming+PCs">GAMING PCS</a>
+                  <a href="categorie.html?cat=Gaming+PCs">PC BUREAU</a>
+                  <a href="categorie.html?cat=Gaming+PCs">MINI PC</a>
+                </div>
+              </li>
+              <li data-submenu="laptops">
+                <a href="categorie.html?cat=Laptops">LAPTOPS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Laptops">GAMING LAPTOPS</a>
+                  <a href="categorie.html?cat=Laptops">LAPTOPS BUREAU</a>
+                </div>
+              </li>
+              <li data-submenu="composants">
+                <a href="categorie.html?cat=PC+Components">COMPOSANTS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Processors">PROCESSEURS</a>
+                  <a href="categorie.html?cat=Graphics+Cards">CARTES GRAPHIQUES</a>
+                  <a href="categorie.html?cat=PC+Components">CARTES MÈRES</a>
+                  <a href="categorie.html?cat=PC+Components">RAM</a>
+                  <a href="categorie.html?cat=PC+Components">SSD / HDD</a>
+                  <a href="categorie.html?cat=PC+Components">BOÎTIERS</a>
+                  <a href="categorie.html?cat=PC+Components">ALIMENTATIONS</a>
+                  <a href="categorie.html?cat=PC+Components">REFROIDISSEMENT</a>
+                </div>
+              </li>
+              <li data-submenu="accessoires">
+                <a href="categorie.html?cat=Accessories">ACCESSOIRES <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Keyboards">CLAVIERS</a>
+                  <a href="categorie.html?cat=Mice">SOURIS</a>
+                  <a href="categorie.html?cat=Accessories">TAPIS SOURIS</a>
+                  <a href="categorie.html?cat=Headsets">CASQUES</a>
+                  <a href="categorie.html?cat=Controllers">MANETTES</a>
+                  <a href="categorie.html?cat=Accessories">HAUT-PARLEURS</a>
+                  <a href="categorie.html?cat=Accessories">RACKS HDD/SSD</a>
+                  <a href="categorie.html?cat=Consoles">CONSOLE</a>
+                  <a href="categorie.html?cat=Accessories">STOCKAGE EXTERNE</a>
+                </div>
+              </li>
+              <li data-submenu="ecrans">
+                <a href="categorie.html?cat=Monitors">ÉCRANS <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Monitors">MONITEURS GAMING</a>
+                  <a href="categorie.html?cat=Monitors">MONITEURS BUREAU</a>
+                  <a href="categorie.html?cat=Monitors">ULTRAWIDE</a>
+                </div>
+              </li>
+              <li data-submenu="streaming">
+                <a href="categorie.html?cat=Microphones">STREAMING <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Microphones">MICROPHONES</a>
+                  <a href="categorie.html?cat=PC+Components">WEBCAMS</a>
+                  <a href="categorie.html?cat=Accessories">ÉCLAIRAGE</a>
+                </div>
+              </li>
+              <li data-submenu="reseaux">
+                <a href="categorie.html?cat=Accessories">RÉSEAUX <i class="fas fa-chevron-right"></i></a>
+                <div class="categories-submenu">
+                  <a href="categorie.html?cat=Accessories">ROUTEURS</a>
+                  <a href="categorie.html?cat=Accessories">SWITCHES</a>
+                  <a href="categorie.html?cat=Accessories">CARTES WIFI</a>
+                </div>
+              </li>
+              <li>
+                <a href="categorie.html?cat=Smartphones">SMARTPHONES</a>
+              </li>
+              <li>
+                <a href="categorie.html?cat=Consoles">CONSOLES</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="pcbuilder.html" class="active"><i class="fas fa-wrench"></i> PC Builder</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top: 120px;">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom: 16px;">
+        <i class="fas fa-tools"></i> Professional PC Configurator
+      </div>
+      <h1 class="section-title">Build Your Dream Rig</h1>
+      <p class="section-subtitle">Select the best components for your gaming, streaming, or professional needs.</p>
+      
+      <div class="builder-container">
+        <div>
+          <div class="builder-presets-header">
+            <i class="fas fa-magic"></i> Quick Presets
+          </div>
+          <div class="builder-presets" id="builderPresets"></div>
+          
+          <div class="builder-parts" id="builderParts">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+        
+        <div class="builder-summary glass-card" style="position: sticky; top: 100px; height: fit-content;">
+          <h3 class="builder-summary-title"><i class="fas fa-list"></i> Build Summary</h3>
+          <div id="builderSummary"></div>
+          
+          <div class="builder-total">
+            <span class="builder-total-label">Estimated Total</span>
+            <span class="builder-total-value" id="builderTotal">$0.00</span>
+          </div>
+          
+          <div class="builder-actions" style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn btn-primary" style="width:100%;" id="saveBuildBtn">
+              <i class="fas fa-save"></i> Save My Configuration
+            </button>
+            <button class="btn btn-outline" style="width:100%;" id="orderBuildBtn">
+              <i class="fab fa-whatsapp"></i> Order this Build
+            </button>
+            <button class="btn btn-ghost btn-sm" style="width:100%;" id="resetBuildBtn">
+              <i class="fas fa-undo"></i> Reset Builder
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar & Overlay (Shared with main) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cartTotal">$0.00</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-primary" style="width:100%;" id="checkoutBtn">
+          <i class="fas fa-credit-card"></i> Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top: 100px;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="logo.png" alt="Pixel Tech">
+            <span>PIXEL TECH</span>
+          </div>
+          <p>Premium tech ecommerce store offering cutting-edge gaming hardware, components, and electronics. Built for
+            creators, gamers, and tech enthusiasts.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="categorie.html?cat=Gaming+PCs">Gaming PCs</a></li>
+            <li><a href="categorie.html?cat=Laptops">Laptops</a></li>
+            <li><a href="categorie.html?cat=Graphics+Cards">Graphics Cards</a></li>
+            <li><a href="categorie.html?cat=Processors">Processors</a></li>
+            <li><a href="categorie.html?cat=Monitors">Monitors</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns Policy</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="adminlogin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pixel Tech. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Pixel Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="data.js" defer></script>
+  <script src="adminlogin.js" defer></script>
+</head>
+<body>
+
+  <div class="admin-login-page">
+    <div class="admin-login-bg"></div>
+
+    <!-- Animated particles -->
+    <div class="hero-particles" id="loginParticles" style="position:absolute;inset:0;"></div>
+
+    <div class="admin-login-card">
+      <img src="logo.png" alt="Pixel Tech" class="logo">
+      <h1>Admin Portal</h1>
+      <p>Sign in to access the admin dashboard</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required>
+        </div>
+        <div class="remember-me">
+          <input type="checkbox" id="rememberMe">
+          <label for="rememberMe">Remember me</label>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+      <p style="margin-top:20px;font-size:0.8rem;color:var(--text-dim);">
+        Default: admin / pixeltech123
+      </p>
+      <a href="index.html" style="display:inline-block;margin-top:16px;font-size:0.85rem;">
+        <i class="fas fa-arrow-left"></i> Back to Store
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
